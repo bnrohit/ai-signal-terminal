@@ -137,7 +137,9 @@ with overview_tab:
     st.plotly_chart(wave, use_container_width=True)
     if events:
         st.subheader("Detected anomaly events")
-        st.dataframe(pd.DataFrame([asdict(event) for event in events]), use_container_width=True, hide_index=True)
+        event_table = pd.DataFrame([asdict(event) for event in events])
+        st.dataframe(event_table, use_container_width=True, hide_index=True)
+        st.download_button("Download anomaly event table", data=event_table.to_csv(index=False).encode("utf-8"), file_name="signal_anomaly_events.csv", mime="text/csv")
     else:
         st.info("No anomaly events were detected at the current sensitivity/window settings.")
 
